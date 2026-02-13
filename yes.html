@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yay My Valentine!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="yes">
+
+<!-- Falling Hearts -->
+<div class="hearts-container"></div>
+
+<div class="content">
+  <h1>Yay! 💞 You said YES!</h1>
+  <p>You're my forever Valentine 💐</p>
+
+  <div class="buttons">
+    <button onclick="location.href='reason.html'">Why I love you 💌</button>
+    <button onclick="location.href='memory.html'">Our cute moments 📸</button>
+    <button onclick="location.href='future.html'">Promise for the future 💫</button>
+  </div>
+</div>
+
+<!-- Hearts Script (MUST be at bottom) -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.querySelector(".hearts-container");
+  const emojis = ["❣️","💗","♡","💖","💗","♡","❣️"];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 5 + 3 + "s";
+
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 300);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Cute Moments</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Hearts container */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Heart style */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+  text-shadow: 0 0 10px pink;
+}
+
+/* Falling animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Main content card */
+.content {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Responsive Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Images */
+.memory-img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.memory-img:hover {
+  transform: scale(1.05);
+}
+
+/* Button */
+button {
+  padding: 10px 25px;
+  background: #ff4d6d;
+  border: none;
+  color: white;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Hearts -->
+<div class="hearts-container"></div>
+
+<div class="content">
+  <h1>Our Cute Moments 📸</h1>
+  <p>Every memory with you is my favorite story 💓</p>
+
+  <div class="gallery">
+    <img src="images/photo1.jpeg" alt="Cute memory 1" class="memory-img">
+    <img src="images/photo2.jpeg" alt="Cute memory 2" class="memory-img">
+    <img src="images/photo3.jpeg" alt="Cute memory 3" class="memory-img">
+    <!-- Add more images -->
+  </div>
+
+  <button onclick="history.back()">Back</button>
+</div>
+
+<!-- HEARTS SCRIPT (BOTTOM ONLY) -->
+<script>
+const container = document.querySelector('.hearts-container');
+const emojis = ["💖","💘","💕","💗","💓","✨","🌸"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 3 + "s";
+
+  container.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>

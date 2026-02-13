@@ -1,0 +1,135 @@
+/* RESET & BODY */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Glassmorphism Box */
+.container, 
+.content {
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  padding: 30px 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  max-width: 600px;
+  width: 90%;
+  animation: fadeIn 1.5s ease;
+}
+
+/* Headings */
+h1 {
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+/* Paragraph */
+p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+/* BUTTONS */
+.buttons button {
+  margin: 10px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff6f91, #ff3d68);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.buttons button:hover {
+  background: linear-gradient(45deg, #ff1e56, #ff4d6d);
+  transform: scale(1.1);
+}
+
+/* LIST STYLE */
+.list {
+  text-align: left;
+  list-style: none;
+  padding-left: 20px;
+}
+
+.list li::before {
+  content: "💖 ";
+}
+
+/* IMAGE GALLERY */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.memory-img {
+  width: 200px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.memory-img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ================= HEART ANIMATION ================= */
+
+/* Container for falling hearts */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Heart Emoji */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+/* Falling animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Smooth Fade Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,193 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Love You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="content">
+    <h1>Reasons Why I Love You ❤️</h1>
+    <ul class="list">
+      <li>Your smile makes my day.</li>
+      <li>You always make me laugh.</li>
+      <li>You care for me like no one else.</li>
+      <li>You're simply my favorite person 💕</li>
+    </ul>
+    <button onclick="history.back()">Back</button>
+  </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Love You</title>
+  <script>
+const container = document.querySelector('.hearts-container');
+const emojis = ["💖","💘","💕","💗","💓","✨","🌸"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 3 + "s";
+
+  container.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</head>
+
+<body style="
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+">
+
+<!-- Falling Hearts & Glitter -->
+<div class="hearts-container"></div>
+
+<style>
+/* Background */
+body {
+  overflow: hidden;
+}
+
+/* Hearts container */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Heart & Glitter */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+/* Falling animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.5);
+    opacity: 0;
+  }
+}
+</style>
+
+
+  <div style="
+    background: rgba(255,255,255,0.88);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    max-width: 650px;
+    margin: auto;
+  ">
+
+    <!-- MAIN LOVE TEXT -->
+    <h1 style="
+      font-size: 38px;
+      color: #e60073;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-family: 'Georgia', cursive;
+    ">
+      I Love You ❤️
+    </h1>
+
+    <!-- Emotional Romantic Line -->
+    <p style="
+      font-size: 20px;
+      color: #555;
+      font-style: italic;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      margin-bottom: 20px;
+    ">
+      You are not just my girlfriend, you are my happiness, my comfort, my everything 💞
+    </p>
+
+    <!-- Soft Intro -->
+    <p style="
+      font-size: 18px;
+      color: #333;
+      font-style: italic;
+      margin-bottom: 15px;
+    ">
+      Here are a few reasons why my heart chose you...
+    </p>
+
+    <!-- Love Reasons -->
+    <ul style="
+      text-align: left;
+      font-size: 18px;
+      color: #444;
+      list-style: none;
+      padding: 0;
+      font-style: italic;
+      line-height: 1.6;
+    ">
+      <li>💫 Your smile makes my whole day brighter.</li>
+      <li>😂 You make me laugh even when I'm sad.</li>
+      <li>🤍 You care for me like no one ever did.</li>
+      <li>🌙 You make me feel safe, calm, and loved.</li>
+      <li>💘 I love the way you treat me like I am special.</li>
+      <li>✨ You are my favorite person in this world.</li>
+    </ul>
+
+    <!-- Final Promise -->
+    <p style="
+      font-size: 22px;
+      color: #ff0066;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+      margin-top: 25px;
+    ">
+      I choose you today, tomorrow, and forever 💍💖
+    </p>
+
+    <!-- Back Button -->
+    <button onclick="history.back()" style="
+      padding: 12px 35px;
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    ">
+      Back
+    </button>
+
+  </div>
+
+</body>
+</html>
